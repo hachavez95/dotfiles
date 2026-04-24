@@ -1,0 +1,129 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "upgrade": {
+        "source": "cdn",
+        "interval": "168h",
+        "auto": false,
+        "notice": false
+    },
+    "blocks": [
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "template": "root <#ffffff>in</> ",
+                    "foreground": "#E06C75",
+                    "type": "root",
+                    "style": "plain"
+                },
+                {
+                    "options": {
+                        "style": "folder"
+                    },
+                    "template": "{{ .Path }} ",
+                    "foreground": "#55B9C4",
+                    "type": "path",
+                    "style": "plain"
+                },
+                {
+                    "type": "os",
+                    "style": "plain",
+                    "foreground": "#26C6DA",
+                    "template": "{{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+                    "options": {
+                        "macos": "mac",
+                        "debian": "\uF306"
+                    }
+                },
+                {
+                    "type": "shell",
+                    "style": "plain",
+                    "foreground": "#0077c2",
+                    "template": "{{ .Name }} ",
+                    "options": {
+                        "mapped_shell_names": {
+                        "pwsh": "PS"
+                        }
+                    }
+                },
+                {
+                    "options": {
+                        "fetch_status": true
+                    },
+                    "template": "<#ffffff>on</> {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
+                    "foreground": "#C678DD",
+                    "type": "git",
+                    "style": "plain"
+                },
+                {
+                    "foreground": "#98C379",
+                    "options": {
+                        "fetch_version": true
+                    },
+                    "style": "plain",
+                    "template": "<#ffffff>via</>  {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
+                    "type": "node"
+                },
+                {
+                    "type": "npm",
+                    "style": "plain",
+                    "foreground": "#ffeb3b",
+                    "template": " {{ .Full }} "
+                },
+                {
+                    "type": "angular",
+                    "style": "plain",
+                    "foreground": "#1976d2",
+                    "template": " {{ .Full }} "
+                },
+                {
+                    "type": "python",
+                    "style": "powerline",
+                    "powerline_symbol": "",
+                    "foreground": "#ffd43b",
+                    "background": "#306998",
+                    "template": " {{ .Full }} "
+                },
+                {
+                    "type": "php",
+                    "style": "plain",
+                    "foreground": "#4063D8",
+                    "template": " {{ .Full }} "
+                },
+                {
+                    "type": "rust",
+                    "style": "plain",
+                    "foreground": "#99908a",
+                    "template": " {{ .Full }} "
+                },
+                {
+                    "type": "lua",
+                    "style": "plain",
+                    "foreground": "blue",
+                    "template": " {{ .Full }} "
+                },
+                {
+                    "template": "x ",
+                    "foreground": "#C94A16",
+                    "type": "status",
+                    "style": "plain"
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "template": "➜ ",
+                    "foreground": "#63F08C",
+                    "type": "text",
+                    "style": "plain"
+                }
+            ],
+            "newline": true
+        }
+    ],
+    "version": 4
+}
