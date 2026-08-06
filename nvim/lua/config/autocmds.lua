@@ -6,3 +6,21 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Autoguardado.
+vim.api.nvim_create_autocmd("InsertLeave", {
+    pattern = "*",
+    callback = function()
+        if vim.bo.modified and vim.bo.modifiable and vim.bo.buftype == "" then
+            vim.defer_fn(function()
+                if
+                    vim.bo.modified
+                    and vim.bo.modifiable
+                    and vim.bo.buftype == ""
+                then
+                    vim.cmd.write()
+                end
+            end, 50)
+        end
+    end,
+})
