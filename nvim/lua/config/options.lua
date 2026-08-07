@@ -15,3 +15,6 @@ opt.tabstop = 4
 
 -- Activar Telescope.
 vim.g.lazyvim_picker = "telescope"
+
+-- Desactivar el formateo luego de guardar.
+vim.g.autoformat = false
