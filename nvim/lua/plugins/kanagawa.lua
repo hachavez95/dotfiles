@@ -2,7 +2,7 @@ return {
     {
         "rebelot/kanagawa.nvim",
         lazy = false,
-        prioriry = 1000,
+        prioriry = 2000,
         opts = {
             transparent = true,
         },
