@@ -7,11 +7,4 @@ return {
             transparent = true,
         },
     },
-
-    {
-        "LazyVim/LazyVim",
-        opts = {
-            colorscheme = "kanagawa",
-        },
-    },
 }
