@@ -1,4 +1,4 @@
-local colors = require("lua.ui.colors")
+local colors = require("ui.colors")
 
 local M = {}
 

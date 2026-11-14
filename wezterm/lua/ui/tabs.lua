@@ -1,4 +1,4 @@
-local colors = require("lua.ui.colors")
+local colors = require("ui.colors")
 
 local function truncate(str, max_len)
 	if #str <= max_len then

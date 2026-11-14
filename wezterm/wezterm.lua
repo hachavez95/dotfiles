@@ -1,5 +1,10 @@
-local core = require("lua.core")
-local wezterm = core.wezterm
+local wezterm = require("wezterm")
+
+-- Asegurar que Lua encuentre los módulos dentro de la carpeta de configuración (soporta Windows y Linux)
+local config_dir = wezterm.config_dir
+package.path = package.path .. ";" .. config_dir .. "/lua/?.lua;" .. config_dir .. "/lua/?/init.lua"
+
+local core = require("core")
 local config = core.config
 
 -- Configurar opciones generales y apariencia visual
@@ -10,11 +15,11 @@ config.font = wezterm.font("JetBrainsMono Nerd Font Mono", { weight = "Bold", it
 config.font_size = 13
 
 -- Cargar submódulos de UI
-require("lua.ui.tabs").apply(wezterm, config)
-require("lua.ui.status").apply(wezterm, config)
+require("ui.tabs").apply(wezterm, config)
+require("ui.status").apply(wezterm, config)
 
 -- Cargar atajos de teclado
-require("lua.config.keys")
+require("config.keys")
 
 -- Opciones de ventana y sistema
 config.enable_wayland = false

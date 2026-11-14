@@ -1,4 +1,4 @@
-local core = require("lua.core")
+local core = require("core")
 local wezterm = core.wezterm
 local config = core.config
 
