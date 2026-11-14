@@ -26,7 +26,7 @@ function M.apply(wezterm, config)
 	config.use_fancy_tab_bar = false
 	config.tab_and_split_indices_are_zero_based = true
 
-	-- "[⯈ " + 15 + "..." + "]" + separador = 23 columnas; damos margen
+	-- "[<glyph> " + 15 + "..." + "]" + separador = ancho estimado; damos margen
 	config.tab_max_width = 26
 
 	config.colors = {
@@ -37,14 +37,15 @@ function M.apply(wezterm, config)
 
 	wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
 		local title = tab_title(wezterm, tab)
+		local nf = wezterm.nerdfonts
 
 		local bg, fg, left
 		if tab.is_active then
 			bg, fg = colors.tab_active_bg, colors.tab_active_fg
-			left = "[⯈ "
+			left = "[" .. nf.cod_circle_filled .. " "
 		else
 			bg, fg = colors.tab_inactive_bg, colors.tab_inactive_fg
-			left = "["
+			left = "[" .. nf.cod_circle_large .. " "
 			if hover then
 				bg, fg = colors.tab_hover_bg, colors.tab_hover_fg
 			end
