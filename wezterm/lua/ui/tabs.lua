@@ -1,18 +1,21 @@
 local colors = require("ui.colors")
 
-local function truncate(str, max_len)
-	if #str <= max_len then
+local MAX_TITLE = 15
+
+-- Usa el ancho en columnas (no bytes) para no romper caracteres Unicode
+local function truncate(wezterm, str, max_len)
+	if wezterm.column_width(str) <= max_len then
 		return str
 	end
-	return string.sub(str, 1, max_len - 3) .. "..."
+	return wezterm.truncate_right(str, max_len) .. "..."
 end
 
-local function tab_title(tab_info)
+local function tab_title(wezterm, tab_info)
 	local title = tab_info.tab_title
-	if title and #title > 0 then
-		return truncate(title, 15)
+	if not title or #title == 0 then
+		title = tab_info.active_pane.title
 	end
-	return truncate(tab_info.active_pane.title, 6)
+	return truncate(wezterm, title, MAX_TITLE)
 end
 
 local M = {}
@@ -23,57 +26,42 @@ function M.apply(wezterm, config)
 	config.use_fancy_tab_bar = false
 	config.tab_and_split_indices_are_zero_based = true
 
+	-- "[⯈ " + 15 + "..." + "]" + separador = 23 columnas; damos margen
+	config.tab_max_width = 26
+
 	config.colors = {
 		tab_bar = {
 			background = colors.tab_bar_bg,
 		},
 	}
 
-	wezterm.on("format-tab-title", function(tab, tabs, panes, hover, max_width)
-		local title = tab_title(tab)
-		local left_edge_active = " {⯈ " .. tab.tab_index .. ": "
-		local right_edge_active = "} "
-		local left_edge_inactive = " [" .. tab.tab_index .. ": "
-		local right_edge_inactive = "] "
+	wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
+		local title = tab_title(wezterm, tab)
 
+		local bg, fg, left
 		if tab.is_active then
-			return {
-				{ Background = { Color = colors.tab_active_bg } },
-				{ Foreground = { Color = colors.tab_active_fg } },
-				{ Text = left_edge_active },
-				"ResetAttributes",
-				{ Attribute = { Intensity = "Bold" } },
-				{ Background = { Color = colors.tab_active_bg } },
-				{ Foreground = { Color = colors.tab_active_fg } },
-				{ Text = title },
-				"ResetAttributes",
-				{ Background = { Color = colors.tab_active_bg } },
-				{ Foreground = { Color = colors.tab_active_fg } },
-				{ Text = right_edge_active },
-			}
+			bg, fg = colors.tab_active_bg, colors.tab_active_fg
+			left = "[⯈ "
 		else
-			local bg_color = colors.tab_inactive_bg
-			local fg_color = colors.tab_inactive_fg
-
+			bg, fg = colors.tab_inactive_bg, colors.tab_inactive_fg
+			left = "["
 			if hover then
-				bg_color = colors.tab_hover_bg
-				fg_color = colors.tab_hover_fg
+				bg, fg = colors.tab_hover_bg, colors.tab_hover_fg
 			end
-
-			return {
-				{ Background = { Color = bg_color } },
-				{ Foreground = { Color = fg_color } },
-				{ Text = left_edge_inactive },
-				"ResetAttributes",
-				{ Background = { Color = bg_color } },
-				{ Foreground = { Color = fg_color } },
-				{ Text = title },
-				"ResetAttributes",
-				{ Background = { Color = bg_color } },
-				{ Foreground = { Color = fg_color } },
-				{ Text = right_edge_inactive },
-			}
 		end
+
+		return {
+			-- Separador entre pestañas, con el color de fondo de la barra
+			{ Background = { Color = colors.tab_bar_bg } },
+			{ Text = " " },
+			{ Background = { Color = bg } },
+			{ Foreground = { Color = fg } },
+			{ Text = left },
+			{ Attribute = { Intensity = tab.is_active and "Bold" or "Normal" } },
+			{ Text = title },
+			{ Attribute = { Intensity = "Normal" } },
+			{ Text = "]" },
+		}
 	end)
 end
 
