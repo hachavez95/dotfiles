@@ -25,4 +25,8 @@ require("config.keys")
 config.enable_wayland = false
 config.default_cursor_style = "BlinkingBar"
 
+if wezterm.target_triple:find("windows") then
+  config.default_prog = { "pwsh.exe", "-NoLogo" }
+end
+
 return config
