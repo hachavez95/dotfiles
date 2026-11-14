@@ -1,8 +1,8 @@
-local init = require("init")
+local core = require("lua.core")
+local wezterm = core.wezterm
+local config = core.config
 
-local wezterm = init.wezterm
-local config = init.config
-
+-- Atajos de teclado y leader key
 local leader = { key = "q", mods = "ALT", timeout_milliseconds = 2000 }
 local keys = {
 	{
@@ -77,18 +77,14 @@ local keys = {
 	},
 }
 
-config.keys = keys
-
--- Agregar los atajos de teclado para cada tab que exista.
+-- Agregar atajos numéricos para los tabs (0-9)
 for i = 0, 9 do
-	table.insert(config.keys, {
+	table.insert(keys, {
 		key = tostring(i),
 		mods = "LEADER",
 		action = wezterm.action.ActivateTab(i),
 	})
 end
 
-return {
-	leader = leader,
-	keys = keys,
-}
+config.leader = leader
+config.keys = keys

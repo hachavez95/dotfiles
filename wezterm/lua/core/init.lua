@@ -1,7 +1,5 @@
--- incorporar la api de wezterm.
+-- Inicializar la API de WezTerm y el constructor de configuración
 local wezterm = require("wezterm")
-
--- iniciamos la configuración.
 local config = wezterm.config_builder()
 
 return {
