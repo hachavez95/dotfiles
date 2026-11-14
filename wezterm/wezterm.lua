@@ -25,6 +25,15 @@ require("config.keys")
 config.enable_wayland = false
 config.default_cursor_style = "BlinkingBar"
 
+config.ssh_domains = {
+  {
+    name = "homeserver",
+    remote_address = "192.168.1.77",
+    username = "gavinmitchell",
+    multiplexing = "None",
+  },
+}
+
 if wezterm.target_triple:find("windows") then
   config.default_prog = { "pwsh.exe", "-NoLogo" }
 end
