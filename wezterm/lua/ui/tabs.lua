@@ -10,7 +10,7 @@ end
 local function tab_title(tab_info)
 	local title = tab_info.tab_title
 	if title and #title > 0 then
-		return truncate(title, 6)
+		return truncate(title, 15)
 	end
 	return truncate(tab_info.active_pane.title, 6)
 end
