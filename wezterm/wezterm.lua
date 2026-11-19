@@ -8,7 +8,9 @@ local core = require("core")
 local config = core.config
 
 -- Configurar opciones generales y apariencia visual
-config.color_scheme = "Tokyo Night"
+-- El nombre del esquema vive en ui/colors.lua, que ademas deriva de el los
+-- colores de la barra de tabs: cambiarlo ahi mueve tema y tabs a la vez.
+config.color_scheme = require("ui.colors").scheme
 config.window_background_opacity = 0.9
 config.enable_scroll_bar = true
 config.font = wezterm.font("JetBrainsMono Nerd Font Mono", { weight = "Bold", italic = false })
