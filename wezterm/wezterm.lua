@@ -11,7 +11,7 @@ local config = core.config
 config.color_scheme = "Tokyo Night"
 config.window_background_opacity = 0.9
 config.enable_scroll_bar = true
-config.font = wezterm.font("JetBrains Mono", { weight = "Regular", italic = false })
+config.font = wezterm.font("JetBrainsMono Nerd Font Mono", { weight = "Bold", italic = false })
 config.font_size = 13
 
 -- Cargar submódulos de UI
