@@ -75,9 +75,12 @@ end
 -- Ancho en columnas, no en bytes, para no partir caracteres Unicode
 function M.title(tab, max_len)
 	max_len = max_len or M.MAX_TITLE
+	-- Nombre por defecto "Tab N". tab_index siempre es 0-based en la API, igual
+	-- que ActivateTab, asi que el numero coincide con el atajo LEADER+N.
+	-- Un titulo puesto a mano con LEADER+r tiene prioridad sobre esto.
 	local title = field(tab, "tab_title")
 	if not title or #title == 0 then
-		title = field(tab.active_pane, "title") or ""
+		title = "Tab " .. tostring(field(tab, "tab_index") or 0)
 	end
 	if wezterm.column_width(title) <= max_len then
 		return title
