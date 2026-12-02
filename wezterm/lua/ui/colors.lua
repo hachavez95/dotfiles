@@ -108,6 +108,22 @@ return {
 	paper_hover_bg = cyan,
 	paper_hover_fg = bg,
 
+	-- Estilo "retro": monocromo, pero sobre la paleta del esquema. No inventa
+	-- tonos propios: reutiliza el azul de acento, la barra y el gris apagado
+	-- que ya usan los demas estilos.
+	retro_phosphor = blue,
+	retro_panel = bar_bg,
+	retro_dim = muted,
+	retro_divider = divider,
+
+	-- Estilo "frame": la barra es el borde de una ventana TUI y los tabs van
+	-- encastrados en el. Reutiliza la paleta, sin tonos propios.
+	frame_rule = divider,
+	frame_fg = muted,
+	frame_active_bg = blue,
+	frame_active_fg = bar_bg,
+	frame_hover_fg = cyan,
+
 	-- Leader key: el amarillo de Moon es ambar, hace de acento calido
 	leader_fg = bg,
 	leader_bg = amber,
