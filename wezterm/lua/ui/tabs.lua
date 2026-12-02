@@ -2,8 +2,8 @@ local colors = require("ui.colors")
 
 -- Estilo activo de la barra de tabs. Ver lua/ui/styles/ para las variantes
 -- disponibles: "powerline" | "pills" | "minimal" | "blocks" | "slant"
--- | "gradient" | "unified" | "paper"
-local STYLE = "paper"
+-- | "gradient" | "unified" | "paper" | "retro" | "frame"
+local STYLE = "frame"
 
 local M = {}
 
