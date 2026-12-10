@@ -11,9 +11,46 @@ local config = core.config
 -- El nombre del esquema vive en ui/colors.lua, que ademas deriva de el los
 -- colores de la barra de tabs: cambiarlo ahi mueve tema y tabs a la vez.
 config.color_scheme = require("ui.colors").scheme
-config.window_background_opacity = 0.9
+config.window_background_opacity = 1
 config.enable_scroll_bar = true
-config.font = wezterm.font("JetBrainsMono Nerd Font Mono", { weight = "Bold", italic = false })
+-- Lista de respaldo: en un equipo sin la Nerd Font instalada, WezTerm caeria
+-- a una fuente interna distinta sin avisar. Asi degrada a algo previsible.
+config.font =
+    wezterm.font_with_fallback(
+    {
+        {family = "JetBrainsMono Nerd Font Mono", weight = "Bold"},
+        {family = "JetBrains Mono", weight = "Bold"},
+        "Consolas"
+    }
+)
+
+-- Con la base ya en Bold no queda peso al que subir, asi que la negrita
+-- abandonaba la familia y saltaba a la fuente interna de WezTerm: el texto en
+-- negrita cambiaba de tipografia. Esta regla la manda a ExtraBold, que si
+-- existe en la familia; si en otro equipo no estuviera, se queda en Bold.
+config.font_rules = {
+    {
+        intensity = "Bold",
+        italic = false,
+        font = wezterm.font_with_fallback(
+            {
+                {family = "JetBrainsMono Nerd Font Mono", weight = "ExtraBold"},
+                {family = "JetBrainsMono Nerd Font Mono", weight = "Bold"},
+                {family = "JetBrains Mono", weight = "Bold"}
+            }
+        )
+    },
+    {
+        intensity = "Bold",
+        italic = true,
+        font = wezterm.font_with_fallback(
+            {
+                {family = "JetBrainsMono Nerd Font Mono", weight = "ExtraBold", style = "Italic"},
+                {family = "JetBrainsMono Nerd Font Mono", weight = "Bold", style = "Italic"}
+            }
+        )
+    }
+}
 config.font_size = 13
 
 -- Cargar submódulos de UI
@@ -28,16 +65,16 @@ config.enable_wayland = false
 config.default_cursor_style = "BlinkingBar"
 
 config.ssh_domains = {
-  {
-    name = "homeserver",
-    remote_address = "192.168.1.77",
-    username = "gavinmitchell",
-    multiplexing = "None",
-  },
+    {
+        name = "homeserver",
+        remote_address = "192.168.1.77",
+        username = "gavinmitchell",
+        multiplexing = "None"
+    }
 }
 
 if wezterm.target_triple:find("windows") then
-  config.default_prog = { "pwsh.exe", "-NoLogo" }
+    config.default_prog = {"pwsh.exe", "-NoLogo"}
 end
 
 return config
