@@ -16,6 +16,12 @@ local keys = {
 		action = wezterm.action.CloseCurrentPane({ confirm = true }),
 	},
 	{
+		-- Sin esto el indicador de zoom de la barra de tabs no podia aparecer
+		mods = "LEADER",
+		key = "z",
+		action = wezterm.action.TogglePaneZoomState,
+	},
+	{
 		mods = "LEADER",
 		key = "p",
 		action = wezterm.action.ActivateTabRelative(-1),
